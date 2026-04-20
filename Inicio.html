@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="Imagenes/K-popi.png">
+<title>K-Pipi Store</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background:#f5f6fa;
+}
+
+/* ================= HEADER ================= */
+
+header{
+background:#111;
+color:white;
+padding:15px 30px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#ff2e63;
+}
+
+.search-box{
+width:40%;
+}
+
+.search-box input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+}
+
+.header-icons span{
+margin-left:10px;
+cursor:pointer;
+background:#ff2e63;
+padding:10px;
+border-radius:8px;
+}
+
+/* ================= MENU ================= */
+
+.menu{
+position:absolute;
+top:70px;
+left:0;
+width:200px;
+background:#111;
+color:white;
+padding:10px;
+display:none;
+z-index:2000;
+border-radius:5px;
+}
+
+.menu.active{
+display:block;
+}
+
+.menu ul{
+list-style:none;
+}
+
+.menu ul li{
+padding:5px 0;
+border-bottom:1px solid #333;
+cursor:pointer;
+}
+
+.menu ul li:hover{
+color:#ff2e63;
+}
+
+.menu ul li a {
+text-decoration: none;
+color: white;
+display: block;
+}
+
+/* ================= BANNER SUPERIOR ================= */
+
+.top-banner{
+background:linear-gradient(90deg,#ff2e63,#ff8a00);
+color:white;
+padding:10px;
+text-align:center;
+font-weight:bold;
+}
+
+/* ================= RULETA ================= */
+
+.hero{
+position:relative;
+height:420px;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:1s;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.slide-info{
+position:absolute;
+bottom:50px;
+left:50px;
+background:rgba(0,0,0,.6);
+color:white;
+padding:20px;
+border-radius:10px;
+}
+
+/* ================= CATEGORIAS ================= */
+
+.categorias{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.categoria{
+background:white;
+padding:20px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 5px 10px rgba(0,0,0,.1);
+cursor:pointer;
+}
+
+.categoria:hover{
+transform:translateY(-5px);
+}
+
+/* ================= PRODUCTOS ================= */
+
+.container{
+padding:40px;
+}
+
+.productos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.producto{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 10px rgba(0,0,0,.1);
+}
+
+.producto img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.btn{
+background:#ff2e63;
+color:white;
+padding:10px;
+text-align:center;
+margin-top:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* ================= FAVORITOS ================= */
+
+.favorito{
+position:absolute;
+top:10px;
+right:10px;
+cursor:pointer;
+}
+
+/* ================= CARRITO ================= */
+
+.cart{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+width:400px;
+max-height:80vh;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,.5);
+display:none;
+z-index:3000;
+overflow:auto;
+}
+
+.cart.active{
+display:block;
+}
+
+.cart-backdrop{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:none;
+z-index:2999;
+}
+
+.cart-backdrop.active{
+display:block;
+}
+
+/* ================= FAVORITOS ================= */
+
+.favorites{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+width:400px;
+max-height:80vh;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,.5);
+display:none;
+z-index:3000;
+overflow:auto;
+}
+
+.favorites.active{
+display:block;
+}
+
+.favorites-backdrop{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:none;
+z-index:2999;
+}
+
+.favorites-backdrop.active{
+display:block;
+}
+
+/* ================= CHAT ================= */
+
+.chat{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ff2e63;
+color:white;
+padding:15px;
+border-radius:50px;
+cursor:pointer;
+}
+
+footer{
+background:#111;
+color:white;
+padding:30px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top-banner">
+🔥 Bienvenido a K‑Pipi Store | Descuentos hasta 50% 🔥
+</div>
+
+<div class="menu" id="menu">
+<h2>Menú</h2>
+<ul>
+<li><a href="Inicio.html">Inicio</a></li>
+<li><a href="ofertas.html">Ofertas</a></li>
+<li><a href="Figuras.html">Figuras</a></li>
+<li><a href="K-Pop.html">K‑Pop</a></li>
+<li><a href="Ropa.html">Ropa</a></li>
+<li><a href="Accesorios.html">Accesorios</a></li>
+<li><a href="Contacto.html">Contacto</a></li>
+</ul>
+</div>
+
+<div class="cart" id="cart">
+<h2>Carrito</h2>
+<ul id="cart-items"></ul>
+<h3 id="total">Total: 0</h3>
+<button class="btn">Pagar</button>
+</div>
+
+<div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
+
+<div class="favorites" id="favorites">
+<h2>Favoritos</h2>
+<ul id="favorites-items"></ul>
+</div>
+
+<div class="favorites-backdrop" id="favorites-backdrop" onclick="toggleFavorites()"></div>
+
+<header>
+
+<div class="logo">K‑Pipi</div>
+
+<div class="search-box">
+<input type="text" placeholder="Buscar..." onkeyup="buscar(this.value)">
+</div>
+
+<div class="header-icons">
+<span onclick="toggleCart()">🛒</span>
+<span onclick="toggleMenu()">☰</span>
+<span onclick="toggleFavorites()">❤️</span>
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="slide active">
+<img src="https://images.unsplash.com/photo-1608889175481-5a8d1f5f7bdb">
+<div class="slide-info">
+<h2>Figuras Anime</h2>
+<p>30% OFF</p>
+</div>
+</div>
+
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1581235720704-06d3acfcb36f">
+<div class="slide-info">
+<h2>Ropa Otaku</h2>
+<p>20% OFF</p>
+</div>
+</div>
+
+</section>
+
+<section class="categorias">
+<div class="categoria">🎤 K‑Pop</div>
+<div class="categoria">👕 Ropa</div>
+<div class="categoria">🎁 Figuras</div>
+<div class="categoria">🎧 Accesorios</div>
+<div class="categoria">⭐ Ofertas</div>
+</section>
+
+<div class="container">
+
+<h2>Productos Destacados</h2>
+
+<div class="productos">
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a">
+<h3>Figura Naruto</h3>
+<p>1200</p>
+<div class="btn" onclick="agregar('Naruto',1200)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Naruto',1200)">❤️</div>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519">
+<h3>Camiseta Anime</h3>
+<p>800</p>
+<div class="btn" onclick="agregar('Camiseta',800)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Camiseta',800)">❤️</div>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1625948515291-69613efd103f">
+<h3>Mouse Gamer</h3>
+<p>1500</p>
+<div class="btn" onclick="agregar('Mouse',1500)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Mouse',1500)">❤️</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>📍 Ubicación de la tienda</h2>
+
+<div style="width:100%;height:400px;border-radius:12px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.2);">
+
+<iframe 
+src="https://maps.google.com/maps?q=la%20vega%20republica%20dominicana&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" 
+height="400" 
+style="border:0;" 
+allowfullscreen="" 
+loading="lazy">
+</iframe>
+
+</div>
+
+<div style="margin-top:20px;display:flex;gap:15px;flex-wrap:wrap;">
+
+<a href="https://www.google.com/maps" target="_blank" class="btn">📱 Cómo llegar</a>
+<a href="https://wa.me/18090000000" target="_blank" class="btn">📞 WhatsApp</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>🏪 Información de la Tienda</h2>
+
+<div class="categorias">
+
+<div class="categoria">
+<h3>📍 Dirección</h3>
+<p>La Vega, República Dominicana</p>
+</div>
+
+<div class="categoria">
+<h3>🕒 Horario</h3>
+<p>Lunes - Sábado<br>9:00 AM - 8:00 PM</p>
+</div>
+
+<div class="categoria">
+<h3>🚚 Envíos</h3>
+<p>Envíos a todo el país</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>🛍️ Productos K‑Pop</h2>
+
+<div class="productos">
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6">
+<h3>Álbum BTS</h3>
+<p>1500</p>
+<div class="btn" onclick="agregar('Album BTS',1500)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Album BTS',1500)">❤️</div>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db">
+<h3>Lightstick Blackpink</h3>
+<p>2500</p>
+<div class="btn" onclick="agregar('Blackpink',2500)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Blackpink',2500)">❤️</div>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>Photocards</h3>
+<p>500</p>
+<div class="btn" onclick="agregar('Photocard',500)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Photocard',500)">❤️</div>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1612817288484-6f916006741a">
+<h3>Merch K‑Pop</h3>
+<p>1200</p>
+<div class="btn" onclick="agregar('Merch',1200)">Agregar</div>
+<div class="favorito" onclick="addToFavorites('Merch',1200)">❤️</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="chat">💬 Chat</div>
+
+<div style="position:fixed;bottom:20px;left:20px;background:#25D366;color:white;padding:15px;border-radius:50%;cursor:pointer;">
+<a href="https://wa.me/18090000000" style="color:white;text-decoration:none;">📞</a>
+</div>
+
+<footer>
+K‑Pipi Store 2026
+</footer>
+
+<script>
+
+let cartItemsArray = []
+let favoriteList = []
+let total = 0
+
+let menu = document.getElementById("menu")
+let cart = document.getElementById("cart")
+let cartBackdrop = document.getElementById("cart-backdrop")
+let favoritesDiv = document.getElementById("favorites")
+let favoritesBackdrop = document.getElementById("favorites-backdrop")
+let cartItems = document.getElementById("cart-items")
+let favoritesItems = document.getElementById("favorites-items")
+
+function toggleMenu(){
+menu.classList.toggle("active")
+}
+
+function toggleCart(){
+cart.classList.toggle("active")
+cartBackdrop.classList.toggle("active")
+}
+
+function toggleFavorites(){
+favoritesDiv.classList.toggle("active")
+favoritesBackdrop.classList.toggle("active")
+}
+
+function agregar(nombre, precio){
+let item = cartItemsArray.find(i => i.nombre === nombre)
+if (item) {
+item.cantidad++
+} else {
+cartItemsArray.push({nombre, precio, cantidad:1})
+}
+updateCart()
+}
+
+function updateCart(){
+cartItems.innerHTML = ''
+total = 0
+cartItemsArray.forEach((item, index) => {
+let li = document.createElement('li')
+li.innerHTML = `
+${item.nombre} - $${item.precio} x ${item.cantidad} = $${item.precio * item.cantidad}
+<button onclick="changeQuantity(${index}, 1)">+</button>
+<button onclick="changeQuantity(${index}, -1)">-</button>
+<button onclick="removeItem(${index})">Eliminar</button>
+`
+cartItems.appendChild(li)
+total += item.precio * item.cantidad
+})
+document.getElementById("total").textContent = "Total: $" + total
+}
+
+function changeQuantity(index, delta){
+cartItemsArray[index].cantidad += delta
+if (cartItemsArray[index].cantidad <= 0) {
+cartItemsArray.splice(index, 1)
+}
+updateCart()
+}
+
+function removeItem(index){
+cartItemsArray.splice(index, 1)
+updateCart()
+}
+
+function addToFavorites(nombre, precio){
+if (!favoriteList.find(f => f.nombre === nombre)) {
+favoriteList.push({nombre, precio})
+updateFavorites()
+}
+}
+
+function updateFavorites(){
+favoritesItems.innerHTML = ''
+favoriteList.forEach((item, index) => {
+let li = document.createElement('li')
+li.innerHTML = `
+${item.nombre} - $${item.precio}
+<button onclick="addToCartFromFavorites(${index})">Agregar al carrito</button>
+<button onclick="removeFavorite(${index})">Eliminar</button>
+`
+favoritesItems.appendChild(li)
+})
+}
+
+function addToCartFromFavorites(index){
+let item = favoriteList[index]
+agregar(item.nombre, item.precio)
+}
+
+function removeFavorite(index){
+favoriteList.splice(index, 1)
+updateFavorites()
+}
+
+function buscar(texto){
+let productos = document.querySelectorAll(".producto")
+productos.forEach(p => {
+if(p.textContent.toLowerCase().includes(texto.toLowerCase())){
+p.style.display = "block"
+} else {
+p.style.display = "none"
+}
+})
+}
+
+let slides = document.querySelectorAll(".slide")
+let index = 0
+setInterval(() => {
+slides[index].classList.remove("active")
+index = (index + 1) % slides.length
+slides[index].classList.add("active")
+}, 4000)
+
+</script>
+
+</body>
+</html>

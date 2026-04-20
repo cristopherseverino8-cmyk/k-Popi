@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - Ki-Popi</title>
+    <style>
+        *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+        background:#f5f6fa;
+        }
+
+        header{
+        background:#111;
+        color:white;
+        padding:15px 30px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        position:sticky;
+        top:0;
+        z-index:1000;
+        }
+
+        .logo img{
+        height:30px;
+        margin-right:20px;
+        }
+
+        .search-box{
+        width:40%;
+        }
+
+        .search-box input{
+        width:100%;
+        padding:10px;
+        border-radius:8px;
+        border:none;
+        }
+
+        .header-icons span{
+        margin-left:10px;
+        cursor:pointer;
+        background:#ff2e63;
+        padding:10px;
+        border-radius:8px;
+        }
+
+        /* ================= MENU ================= */
+
+        .menu{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:200px;
+        background:#111;
+        color:white;
+        padding:10px;
+        display:none;
+        z-index:2000;
+        border-radius:5px;
+        }
+
+        .menu.active{
+        display:block;
+        }
+
+        .menu ul{
+        list-style:none;
+        }
+
+        .menu ul li{
+        padding:5px 0;
+        border-bottom:1px solid #333;
+        cursor:pointer;
+        }
+
+        .menu ul li:hover{
+        color:#ff2e63;
+        }
+
+        .menu ul li a {
+        text-decoration: none;
+        color: white;
+        display: block;
+        }
+
+        /* ================= CARRITO ================= */
+
+        .cart{
+        position:fixed;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        width:400px;
+        max-height:80vh;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 20px rgba(0,0,0,.5);
+        display:none;
+        z-index:3000;
+        overflow:auto;
+        }
+
+        .cart.active{
+        display:block;
+        }
+
+        .cart-backdrop{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        display:none;
+        z-index:2999;
+        }
+
+        .cart-backdrop.active{
+        display:block;
+        }
+
+        /* ================= FAVORITOS ================= */
+
+        .favorites{
+        position:fixed;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        width:400px;
+        max-height:80vh;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 20px rgba(0,0,0,.5);
+        display:none;
+        z-index:3000;
+        overflow:auto;
+        }
+
+        .favorites.active{
+        display:block;
+        }
+
+        .favorites-backdrop{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.5);
+        display:none;
+        z-index:2999;
+        }
+
+        .favorites-backdrop.active{
+        display:block;
+        }
+
+        .favorito{
+        position:absolute;
+        top:10px;
+        right:10px;
+        cursor:pointer;
+        }
+
+        nav{
+        background:#222;
+        padding:10px 30px;
+        }
+
+        nav ul{
+        display:flex;
+        list-style:none;
+        margin:0;
+        padding:0;
+        justify-content:center;
+        }
+
+        nav ul li{
+        margin:0 15px;
+        }
+
+        nav ul li a{
+        color:white;
+        text-decoration:none;
+        padding:10px 15px;
+        border-radius:5px;
+        transition:.3s;
+        }
+
+        nav ul li a:hover{
+        background:#ff2e63;
+        }
+
+        .offers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .offer {
+            background-color: white;
+            margin: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        .offer h3 {
+            color: #333;
+        }
+        .offer p {
+            color: #666;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .producto {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 10px rgba(0,0,0,.1);
+            position: relative;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .producto .precio-normal {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .producto .precio-descuento {
+            color: #ff2e63;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .producto .estrellas {
+            color: #ffd700;
+            font-size: 14px;
+        }
+
+        .producto .descripcion {
+            font-size: 14px;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .producto .vendido {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .btn {
+            background: #ff2e63;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .oferta-del-dia {
+            background: linear-gradient(90deg, #ff2e63, #ff8a00);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .producto-destacado {
+            background: white;
+            color: black;
+            padding: 10px;
+            border-radius: 12px;
+            margin: 10px auto;
+            max-width: 600px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .producto-destacado img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="Imagenes/K-popi.png" alt="K-Pipi"></div>
+        <div class="search-box">
+            <input type="text" placeholder="Buscar...">
+        </div>
+        <div class="header-icons">
+            <span onclick="toggleCart()">🛒</span>
+            <span onclick="toggleMenu()">☰</span>
+            <span onclick="toggleFavorites()">❤️</span>
+        </div>
+    </header>
+
+    <div class="menu" id="menu">
+        <h2>Menú</h2>
+        <ul>
+            <li><a href="Inicio.html">Inicio</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="Figuras.html">Figuras</a></li>
+            <li><a href="K-Pop.html">K‑Pop</a></li>
+            <li><a href="Ropa.html">Ropa</a></li>
+            <li><a href="Accesorios.html">Accesorios</a></li>
+            <li><a href="Contacto.html">Contacto</a></li>
+        </ul>
+    </div>
+
+    <div class="cart" id="cart">
+        <h2>Carrito</h2>
+        <ul id="cart-items"></ul>
+        <h3 id="total">Total: 0</h3>
+        <button class="btn">Pagar</button>
+    </div>
+
+    <div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
+
+    <div class="favorites" id="favorites">
+        <h2>Favoritos</h2>
+        <ul id="favorites-items"></ul>
+    </div>
+
+    <div class="favorites-backdrop" id="favorites-backdrop" onclick="toggleFavorites()"></div>
+    <section class="oferta-del-dia">
+        <h2>🔥 Oferta del Día</h2>
+        <div class="producto-destacado">
+            <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6">
+            <h3>🎧 Álbum Stray Kids</h3>
+            <p>💸 20% de descuento</p>
+            <p>⏰ Solo por hoy</p>
+            <div class="btn" onclick="agregar('Álbum Stray Kids', 1200)">Comprar</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2>🎁 Ofertas Especiales</h2>
+        <div class="productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db">
+                <h3>Lightstick BTS</h3>
+                <p class="precio-normal">Antes: RD$3000</p>
+                <p class="precio-descuento">Ahora: RD$2500 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐⭐ (5.0)</div>
+                <p class="descripcion">Lightstick oficial BTS con luces LED</p>
+                <div class="btn" onclick="agregar('Lightstick BTS',2500)">🛒 Comprar</div>
+                <p class="vendido">📦 50 vendidos</p>
+                <div class="favorito" onclick="addToFavorites('Lightstick BTS',2500)">❤️</div>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+                <h3>Photocard Jungkook</h3>
+                <p class="precio-normal">Antes: RD$500</p>
+                <p class="precio-descuento">Ahora: RD$350 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐☆ (4.5)</div>
+                <p class="descripcion">Photocard oficial BTS edición limitada</p>
+                <div class="btn" onclick="agregar('Photocard Jungkook',350)">🛒 Comprar</div>
+                <p class="vendido">📦 15 vendidos</p>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a">
+                <h3>Álbum BLACKPINK</h3>
+                <p class="precio-normal">Antes: RD$1800</p>
+                <p class="precio-descuento">Ahora: RD$1440 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐⭐ (5.0)</div>
+                <p class="descripcion">Álbum completo BLACKPINK con photocards</p>
+                <div class="btn" onclick="agregar('Álbum BLACKPINK',1440)">🛒 Comprar</div>
+                <p class="vendido">📦 30 vendidos</p>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1625948515291-69613efd103f">
+                <h3>Photocard Lisa BLACKPINK</h3>
+                <p class="precio-normal">Antes: RD$400</p>
+                <p class="precio-descuento">Ahora: RD$280 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐☆ (4.5)</div>
+                <p class="descripcion">Photocard edición limitada Lisa</p>
+                <div class="btn" onclick="agregar('Photocard Lisa',280)">🛒 Comprar</div>
+                <p class="vendido">📦 20 vendidos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>🔥 Más Vendidos</h2>
+        <div class="productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6">
+                <h3>Álbum BTS</h3>
+                <p class="precio-normal">Antes: RD$1600</p>
+                <p class="precio-descuento">Ahora: RD$1280 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐⭐ (5.0)</div>
+                <p class="descripcion">Álbum oficial BTS con extras</p>
+                <div class="btn" onclick="agregar('Álbum BTS',1280)">🛒 Comprar</div>
+                <p class="vendido">📦 100 vendidos</p>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db">
+                <h3>Lightstick BLACKPINK</h3>
+                <p class="precio-normal">Antes: RD$2800</p>
+                <p class="precio-descuento">Ahora: RD$2240 🔥</p>
+                <div class="estrellas">⭐⭐⭐⭐⭐ (5.0)</div>
+                <p class="descripcion">Lightstick oficial BLACKPINK</p>
+                <div class="btn" onclick="agregar('Lightstick BLACKPINK',2240)">🛒 Comprar</div>
+                <p class="vendido">📦 80 vendidos</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        K‑Pipi Store 2026
+    </footer>
+    <script>
+        let cartItemsArray = []
+        let favoriteList = []
+        let total = 0
+
+        let menu = document.getElementById("menu")
+        let cart = document.getElementById("cart")
+        let cartBackdrop = document.getElementById("cart-backdrop")
+        let favoritesDiv = document.getElementById("favorites")
+        let favoritesBackdrop = document.getElementById("favorites-backdrop")
+        let cartItems = document.getElementById("cart-items")
+        let favoritesItems = document.getElementById("favorites-items")
+
+        function toggleMenu(){
+        menu.classList.toggle("active")
+        }
+
+        function toggleCart(){
+        cart.classList.toggle("active")
+        cartBackdrop.classList.toggle("active")
+        }
+
+        function toggleFavorites(){
+        favoritesDiv.classList.toggle("active")
+        favoritesBackdrop.classList.toggle("active")
+        }
+
+        function agregar(nombre, precio){
+        let item = cartItemsArray.find(i => i.nombre === nombre)
+        if (item) {
+        item.cantidad++
+        } else {
+        cartItemsArray.push({nombre, precio, cantidad:1})
+        }
+        updateCart()
+        }
+
+        function updateCart(){
+        cartItems.innerHTML = ''
+        total = 0
+        cartItemsArray.forEach((item, index) => {
+        let li = document.createElement('li')
+        li.innerHTML = `
+        ${item.nombre} - $${item.precio} x ${item.cantidad} = $${item.precio * item.cantidad}
+        <button onclick="changeQuantity(${index}, 1)">+</button>
+        <button onclick="changeQuantity(${index}, -1)">-</button>
+        <button onclick="removeItem(${index})">Eliminar</button>
+        `
+        cartItems.appendChild(li)
+        total += item.precio * item.cantidad
+        })
+        document.getElementById("total").textContent = "Total: $" + total
+        }
+
+        function changeQuantity(index, delta){
+        cartItemsArray[index].cantidad += delta
+        if (cartItemsArray[index].cantidad <= 0) {
+        cartItemsArray.splice(index, 1)
+        }
+        updateCart()
+        }
+
+        function removeItem(index){
+        cartItemsArray.splice(index, 1)
+        updateCart()
+        }
+
+        function addToFavorites(nombre, precio){
+        if (!favoriteList.find(f => f.nombre === nombre)) {
+        favoriteList.push({nombre, precio})
+        updateFavorites()
+        }
+        }
+
+        function updateFavorites(){
+        favoritesItems.innerHTML = ''
+        favoriteList.forEach((item, index) => {
+        let li = document.createElement('li')
+        li.innerHTML = `
+        ${item.nombre} - $${item.precio}
+        <button onclick="addToCartFromFavorites(${index})">Agregar al carrito</button>
+        <button onclick="removeFavorite(${index})">Eliminar</button>
+        `
+        favoritesItems.appendChild(li)
+        })
+        }
+
+        function addToCartFromFavorites(index){
+        let item = favoriteList[index]
+        agregar(item.nombre, item.precio)
+        }
+
+        function removeFavorite(index){
+        favoriteList.splice(index, 1)
+        updateFavorites()
+        }
+    </script>
+</body>
+</html>
